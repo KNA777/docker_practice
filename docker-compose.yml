@@ -1,0 +1,43 @@
+version: '3.8'
+
+services:
+  practice_db:
+    image: postgres:17
+    container_name: practice_db_cont
+    environment:
+      POSTGRES_USER: abcd
+      POSTGRES_PASSWORD: abcd
+      POSTGRES_DB: practicedb
+    ports:
+      - "6432:5432"
+    networks:
+      - dock_net
+    volumes: # Для сохранения данных между перезапусками
+      - postgres_data:/var/lib/postgresql/data
+#    healthcheck: # Проверка готовности БД
+#      test: [ "CMD-SHELL", "pg_isready -U abcd -d practicedb" ]
+#      interval: 5s
+#      timeout: 5s
+#      retries: 10
+#    restart: unless-stopped
+
+  practice_back:
+    image: back_image
+    container_name: practice_back_cont
+#    ports:
+#      - "7777:8000"
+    env_file:
+      - .env
+    networks:
+      - dock_net
+    depends_on: # Явная зависимость
+      - practice_db
+#        condition: service_healthy
+
+networks:
+  dock_net:
+    external: true
+
+
+volumes:
+  postgres_data:

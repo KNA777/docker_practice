@@ -1,0 +1,8 @@
+docker run --name practice_docker_db \
+    -p 6432:5432 \
+    -e POSTGRES_USER=abcd \
+    -e POSTGRES_PASSWORD=abcd \
+    -e POSTGRES_DB=practicedb \
+    --network=dock_net \
+    --volume pg-booking-data:/var/lib/postgres/data \
+    -d postgres:17
